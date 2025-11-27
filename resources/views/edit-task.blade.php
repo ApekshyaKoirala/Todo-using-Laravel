@@ -8,9 +8,9 @@
 <body>
     <div>
         <h2>Edit Task</h2>
-        <form action="/edit-task/{{$task->id}}" method="POST">
+        <form action="/edit-task/{{$task->id}}"  method="POST">
         @csrf
-        <input type="text" name="task" placeholder="Enter task">
+        <input type="text" name="task" value="{{ $task->task }}" placeholder="Enter task">
         <button>Save Changes</button>
      </form>
     </div>

@@ -11,7 +11,7 @@ use App\Models\Task;
 class TaskController extends Controller
 {
    public function editTask(Task $task, Request $request){
-    if(Auth::user()->id!==$task['user_id']){
+    if(Auth::user()->id!==$task->user_id){
 return redirect('/');
         }
        $incomingFields=$request->validate([
@@ -23,14 +23,14 @@ $task->update($incomingFields);
 return redirect('/');
    }
     public function showEditScreen(Task $task) {
-        if (Auth::user()->id !== $task['user_id']) {
+        if (Auth::user()->id !== $task->user_id) {
             return redirect('/');
         }
 
         return view('edit-task', ['task' => $task]);
     }
     public function deleteTask(Task $task){
-        if(Auth::user()->id===$task['user_id']){
+        if(Auth::user()->id===$task->user_id){
             $task->delete();
         }
         return redirect('/');
